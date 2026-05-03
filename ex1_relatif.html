@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Ex1 – Positionnement Relatif</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: sans-serif; background: #f0f0f0; padding: 40px; }
+
+    h1 { margin-bottom: 6px; font-size: 22px; }
+    .subtitle { color: #555; font-size: 13px; margin-bottom: 50px; }
+
+    .figures-row {
+      display: flex;
+      gap: 80px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+
+    .fig-block { text-align: center; }
+    .fig-label {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #3a6ea8;
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    /* ─── Couleurs communes ─── */
+    .rose  { background: #e8a0a0; border: 2px solid #c07070; }
+    .beige { background: #c8b88a; border: 2px solid #a09060; }
+    .bleu  { background: #6090c8; border: 2px solid #4070a8; }
+
+    /* ══════════════════════════
+       FIGURE 1
+       3 blocs empilés verticalement à gauche
+       → Flux normal, pas de décalage nécessaire
+    ══════════════════════════ */
+    #fig1 {
+      width: 90px;
+    }
+    #fig1 .rose,
+    #fig1 .beige,
+    #fig1 .bleu {
+      position: relative;
+      width: 80px; height: 75px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ══════════════════════════
+       FIGURE 2
+       Escalier : chaque bloc décalé vers la droite et vers le bas
+       par rapport à sa position naturelle
+    ══════════════════════════ */
+    #fig2 {
+      width: 230px;
+      height: 250px;     /* réserve la place visuellement */
+      overflow: visible;
+    }
+    #fig2 .rose {
+      position: relative;
+      width: 80px; height: 80px;
+      top: 0; left: 0;
+    }
+    #fig2 .beige {
+      position: relative;
+      width: 80px; height: 80px;
+      top: -15px;    /* remonte légèrement (chevauchement de l'escalier) */
+      left: 65px;
+    }
+    #fig2 .bleu {
+      position: relative;
+      width: 80px; height: 80px;
+      top: -15px;
+      left: 135px;
+    }
+
+    /* ══════════════════════════
+       FIGURE 3
+       Grand bloc rose en haut (pleine largeur),
+       beige + bleu côte à côte en bas
+       → On utilise display:flex pour la ligne du bas
+    ══════════════════════════ */
+    #fig3 {
+      width: 250px;
+    }
+    #fig3 .rose {
+      position: relative;
+      width: 240px; height: 90px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    #fig3 .row {
+      display: flex;
+      gap: 6px;
+    }
+    #fig3 .beige,
+    #fig3 .bleu {
+      position: relative;
+      width: 117px; height: 90px;
+    }
+
+    /* ══════════════════════════
+       FIGURE 4
+       Rose + bleu côte à côte en haut,
+       beige seul en bas à gauche
+    ══════════════════════════ */
+    #fig4 {
+      width: 210px;
+    }
+    #fig4 .row-top {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    #fig4 .rose,
+    #fig4 .bleu {
+      position: relative;
+      width: 97px; height: 90px;
+    }
+    #fig4 .beige {
+      position: relative;
+      width: 97px; height: 90px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Exercice 1 — Positionnement Relatif</h1>
+<p class="subtitle">Figures 1, 2, 3 et 4 réalisées avec <strong>position: relative</strong></p>
+
+<div class="figures-row">
+
+  <!-- FIGURE 1 -->
+  <div class="fig-block">
+    <div id="fig1">
+      <div class="rose"></div>
+      <div class="beige"></div>
+      <div class="bleu"></div>
+    </div>
+    <div class="fig-label">Figure 1</div>
+  </div>
+
+  <!-- FIGURE 2 -->
+  <div class="fig-block">
+    <div id="fig2">
+      <div class="rose"></div>
+      <div class="beige"></div>
+      <div class="bleu"></div>
+    </div>
+    <div class="fig-label">Figure 2</div>
+  </div>
+
+  <!-- FIGURE 3 -->
+  <div class="fig-block">
+    <div id="fig3">
+      <div class="rose"></div>
+      <div class="row">
+        <div class="beige"></div>
+        <div class="bleu"></div>
+      </div>
+    </div>
+    <div class="fig-label">Figure 3</div>
+  </div>
+
+  <!-- FIGURE 4 -->
+  <div class="fig-block">
+    <div id="fig4">
+      <div class="row-top">
+        <div class="rose"></div>
+        <div class="bleu"></div>
+      </div>
+      <div class="beige"></div>
+    </div>
+    <div class="fig-label">Figure 4</div>
+  </div>
+
+</div>
+
+<p style="margin-top:50px;"><a href="index.html">← Retour au compte rendu</a></p>
+
+</body>
+</html>
